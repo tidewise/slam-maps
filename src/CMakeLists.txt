@@ -1,6 +1,13 @@
 find_package(Boost REQUIRED COMPONENTS system filesystem serialization)
 find_package(CGAL REQUIRED COMPONENTS Core)
-find_package(PCL 1.7 REQUIRED COMPONENTS io)
+
+rock_find_pkgconfig(PCLIO pcl_io)
+if (PCLIO_FOUND)
+    set(PCL_PKGCONFIG_NAME "pcl_io")
+else()
+    find_package(PCL 1.7 REQUIRED COMPONENTS io)
+    set(PCL_PKGCONFIG_NAME "pcl_io-${PCL_VERSION_MAJOR}.${PCL_VERSION_MINOR}")
+endif()
 
 rock_library(maps
     SOURCES
@@ -72,7 +79,7 @@ rock_library(maps
         base-types 
         base-logging
         boost_serialization
-        pcl_io-${PCL_VERSION_MAJOR}.${PCL_VERSION_MINOR}
+        ${PCL_PKGCONFIG_NAME}
     DEPS
         Boost::system
         Boost::filesystem
