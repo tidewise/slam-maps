@@ -111,6 +111,7 @@ namespace vizkit3d
             {vizkit3d::Vizkit3DPlugin<::maps::grid::MLSMapKalman>::updateData(sample);}
             //Hack ends here
 
+            struct Data;
 
         protected:
             virtual osg::ref_ptr<osg::Node> createMainNode();
@@ -121,7 +122,6 @@ namespace vizkit3d
             virtual void updateDataIntern(::maps::grid::MLSMap<::maps::grid::MLSConfig::BASE> const& mls);
 
         private:
-            struct Data;
             boost::scoped_ptr<Data> p;
 
             osg::ref_ptr<osg::Group> localNode;
